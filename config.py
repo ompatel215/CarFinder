@@ -2,8 +2,11 @@
 Configuration settings for the Car Finder Agent Network
 """
 import os
+import logging
 from typing import Dict, Any
-from pydantic import BaseSettings
+from pydantic import BaseSettings, validator
+
+logger = logging.getLogger(__name__)
 
 class Settings(BaseSettings):
     # OpenAI Configuration
@@ -26,7 +29,49 @@ class Settings(BaseSettings):
     max_listings_per_search: int = int(os.getenv("MAX_LISTINGS_PER_SEARCH", "50"))
     filter_confidence_threshold: float = float(os.getenv("FILTER_CONFIDENCE_THRESHOLD", "0.7"))
     
+    @validator('openai_api_key')
+    def validate_openai_key(cls, v):
+        if not v:
+            logger.warning("OpenAI API key not set. Set OPENAI_API_KEY environment variable.")
+        elif len(v) < 20:
+            logger.warning("OpenAI API key appears to be invalid (too short).")
+        return v
+    
+    @validator('email_password')
+    def validate_email_password(cls, v):
+        if v and len(v) < 8:
+            logger.warning("Email password appears to be too short for app password.")
+        return v
+    
     class Config:
         env_file = ".env"
+        # Don't log sensitive values
+        fields = {
+            'openai_api_key': {'env': 'OPENAI_API_KEY'},
+            'email_password': {'env': 'EMAIL_PASSWORD'}
+        }
 
+# Create settings instance
 settings = Settings()
+
+# Security check on startup
+def check_security():
+    """Check for common security issues"""
+    issues = []
+    
+    if not settings.openai_api_key:
+        issues.append("OpenAI API key not set")
+    
+    if settings.openai_api_key and settings.openai_api_key.startswith("sk-") and len(settings.openai_api_key) < 50:
+        issues.append("OpenAI API key appears to be invalid")
+    
+    if settings.email_password and len(settings.email_password) < 8:
+        issues.append("Email password appears to be too short")
+    
+    if issues:
+        logger.warning(f"Security issues detected: {', '.join(issues)}")
+    
+    return len(issues) == 0
+
+# Run security check
+check_security()
