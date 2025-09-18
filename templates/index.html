@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Finder Agent Network</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.8;
+            font-size: 1.1em;
+        }
+        .form-container {
+            padding: 40px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            width: 100%;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+        .agent-info {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .agent-info h3 {
+            margin: 0 0 15px 0;
+            color: #2c3e50;
+        }
+        .agent-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .agent-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .agent-item h4 {
+            margin: 0 0 8px 0;
+            color: #667eea;
+        }
+        .agent-item p {
+            margin: 0;
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 Car Finder Agent Network</h1>
+            <p>AI-powered car search with specialized agents</p>
+        </div>
+        
+        <div class="form-container">
+            <form method="post" action="/search">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="max_price">Maximum Price ($)</label>
+                        <input type="number" id="max_price" name="max_price" placeholder="e.g., 25000">
+                    </div>
+                    <div class="form-group">
+                        <label for="min_price">Minimum Price ($)</label>
+                        <input type="number" id="min_price" name="min_price" placeholder="e.g., 10000">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="min_year">Minimum Year</label>
+                        <input type="number" id="min_year" name="min_year" placeholder="e.g., 2018" min="1990" max="2024">
+                    </div>
+                    <div class="form-group">
+                        <label for="max_mileage">Maximum Mileage</label>
+                        <input type="number" id="max_mileage" name="max_mileage" placeholder="e.g., 50000">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="makes">Car Makes (comma-separated)</label>
+                        <input type="text" id="makes" name="makes" placeholder="e.g., Toyota, Honda, BMW">
+                    </div>
+                    <div class="form-group">
+                        <label for="zip_code">ZIP Code</label>
+                        <input type="text" id="zip_code" name="zip_code" placeholder="e.g., 90210">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="must_have_features">Must-Have Features (comma-separated)</label>
+                    <input type="text" id="must_have_features" name="must_have_features" placeholder="e.g., backup camera, leather seats, navigation">
+                </div>
+                
+                <button type="submit" class="submit-btn">🔍 Search for Cars</button>
+            </form>
+            
+            <div class="agent-info">
+                <h3>🤖 Our AI Agents</h3>
+                <div class="agent-list">
+                    <div class="agent-item">
+                        <h4>Scraping Agent</h4>
+                        <p>Collects car listings from multiple websites and marketplaces</p>
+                    </div>
+                    <div class="agent-item">
+                        <h4>Filtering Agent</h4>
+                        <p>Matches listings with your preferences and scores them</p>
+                    </div>
+                    <div class="agent-item">
+                        <h4>Negotiator Agent</h4>
+                        <p>Drafts professional emails to sellers for negotiations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

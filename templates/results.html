@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - Car Finder</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .content {
+            padding: 40px;
+        }
+        .search-summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+        .search-summary h3 {
+            margin: 0 0 15px 0;
+            color: #2c3e50;
+        }
+        .search-criteria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .criteria-item {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+        .criteria-item strong {
+            color: #667eea;
+        }
+        .results-section {
+            margin-top: 30px;
+        }
+        .results-section h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .demo-notice {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .back-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        .back-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Search Results</h1>
+        </div>
+        
+        <div class="content">
+            <div class="search-summary">
+                <h3>Your Search Criteria</h3>
+                <div class="search-criteria">
+                    {% if search_data.max_price %}
+                    <div class="criteria-item">
+                        <strong>Max Price:</strong> ${{ "{:,.0f}".format(search_data.max_price) }}
+                    </div>
+                    {% endif %}
+                    {% if search_data.min_price %}
+                    <div class="criteria-item">
+                        <strong>Min Price:</strong> ${{ "{:,.0f}".format(search_data.min_price) }}
+                    </div>
+                    {% endif %}
+                    {% if search_data.min_year %}
+                    <div class="criteria-item">
+                        <strong>Min Year:</strong> {{ search_data.min_year }}
+                    </div>
+                    {% endif %}
+                    {% if search_data.max_mileage %}
+                    <div class="criteria-item">
+                        <strong>Max Mileage:</strong> {{ "{:,}".format(search_data.max_mileage) }} miles
+                    </div>
+                    {% endif %}
+                    {% if search_data.makes %}
+                    <div class="criteria-item">
+                        <strong>Makes:</strong> {{ ", ".join(search_data.makes) }}
+                    </div>
+                    {% endif %}
+                    {% if search_data.zip_code %}
+                    <div class="criteria-item">
+                        <strong>ZIP Code:</strong> {{ search_data.zip_code }}
+                    </div>
+                    {% endif %}
+                    {% if search_data.must_have_features %}
+                    <div class="criteria-item">
+                        <strong>Must-Have Features:</strong> {{ ", ".join(search_data.must_have_features) }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="demo-notice">
+                <h3>🚧 Demo Interface</h3>
+                <p>This is a demonstration interface. To get real results, you need to:</p>
+                <ol style="text-align: left; display: inline-block;">
+                    <li>Set up your OpenAI API key in the environment variables</li>
+                    <li>Install the required dependencies: <code>pip install -r requirements.txt</code></li>
+                    <li>Run the main API server: <code>python main.py</code></li>
+                    <li>Connect this interface to the API backend</li>
+                </ol>
+            </div>
+            
+            <div class="results-section">
+                <h3>How the Agent Network Works</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                        <h4 style="color: #667eea; margin-top: 0;">1. Scraping Agent</h4>
+                        <p>Automatically searches multiple car listing websites including Craigslist, AutoTrader, and Cars.com to find vehicles matching your criteria.</p>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                        <h4 style="color: #667eea; margin-top: 0;">2. Filtering Agent</h4>
+                        <p>Analyzes each listing against your preferences, scores them based on how well they match, and ranks them by relevance.</p>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                        <h4 style="color: #667eea; margin-top: 0;">3. Negotiator Agent</h4>
+                        <p>Drafts professional, personalized emails to sellers for the cars you're interested in, with different negotiation strategies.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="/" class="back-btn">← New Search</a>
+        </div>
+    </div>
+</body>
+</html>
