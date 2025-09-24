@@ -4,7 +4,8 @@ Configuration settings for the Car Finder Agent Network
 import os
 import logging
 from typing import Dict, Any
-from pydantic import BaseSettings, validator
+from pydantic_settings import BaseSettings
+from pydantic import validator
 
 logger = logging.getLogger(__name__)
 
